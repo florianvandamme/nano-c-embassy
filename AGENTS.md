@@ -26,10 +26,13 @@ src/
   debug.rs     # publish_debug_message + draw_debug_window (5-message log, right panel)
   sound.rs     # measure_sound_level (PDM → RMS → level 0..=4) + draw_sound_level (4 fill boxes)
   state.rs     # shared state: STATE (Mutex) + DISPLAY_UPDATE (Signal)
+  environment.rs # environment sensor data and related logic
 build.rs       # copies memory.x to OUT_DIR, passes -Tlink.x/-Tdefmt.x and --nmagic to the linker
 memory.x       # linker memory layout (see note below)
 .cargo/config.toml  # default build target + DEFMT_LOG=trace
 rust-toolchain.toml # Rust 1.100 pinned, thumbv7em-none-eabihf target
+README.md       # project documentation
+
 ```
 
 There are no unit tests, integration tests, or test infrastructure (bare-metal `no_std` binary).
