@@ -29,11 +29,11 @@ pub async fn publish_debug_message(message: &str) {
     }
 }
 
-pub fn draw_debug_window(messages: Vec<String<64>, 5>, display: &mut Display7in5) {
+pub fn draw_debug_window(messages: &Vec<String<64>, 5>, display: &mut Display7in5) {
     let height: u32 = 90;
-    let width: u32 = 200;
+    let width: u32 = 400;
     let offset_top: i32 = (STATUS_BAR_HEIGHT + 4) as i32;
-    let offset_left: i32 = 600;
+    let offset_left: i32 = 400;
 
     let style = PrimitiveStyleBuilder::new()
         .stroke_color(Color::White)

@@ -26,6 +26,8 @@ use crate::{
     clock::draw_clock,
     debug::draw_debug_window,
     display::Font::IconicEmbedded,
+    environment::draw_environment,
+    sound::draw_sound_level,
     state::{DISPLAY_UPDATE, STATE},
 };
 
@@ -101,17 +103,28 @@ pub async fn display_task(
     loop {
         DISPLAY_UPDATE.wait().await;
 
-        let messages = {
+        let (messages, sound_level, temperature_tenths, humidity) = {
             let state = STATE.lock().await;
 
-            state.messages.clone()
+            (
+                state.messages.clone(),
+                state.sound_level,
+                state.temperature_tenths,
+                state.humidity,
+            )
         };
 
         let mut display = Display7in5::default();
 
         // @TODO:: Get from state
-        draw_status_bar(true, &mut display);
-        draw_debug_window(messages, &mut display);
+        draw_status_bar(
+            true,
+            sound_level,
+            temperature_tenths,
+            humidity,
+            &mut display,
+        );
+        draw_debug_window(&messages, &mut display);
         draw_clock(1, &mut display);
 
         screen
@@ -120,7 +133,13 @@ pub async fn display_task(
     }
 }
 
-fn draw_status_bar(is_connected: bool, display: &mut Display7in5) {
+fn draw_status_bar(
+    is_connected: bool,
+    sound_level: u8,
+    temperature_tenths: Option<i16>,
+    humidity: Option<u8>,
+    display: &mut Display7in5,
+) {
     let style = PrimitiveStyleBuilder::new()
         .stroke_color(Color::White)
         .stroke_width(1)
@@ -129,6 +148,9 @@ fn draw_status_bar(is_connected: bool, display: &mut Display7in5) {
     let _ = Rectangle::new(Point::new(0, 0), Size::new(800, STATUS_BAR_HEIGHT))
         .into_styled(style)
         .draw(display);
+
+    draw_sound_level(sound_level, display);
+    draw_environment(temperature_tenths, humidity, display);
 
     if is_connected {
         render_message(display, &"J", Point::new(760, 4), Some(IconicEmbedded));
