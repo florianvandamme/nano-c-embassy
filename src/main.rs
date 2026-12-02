@@ -22,13 +22,9 @@ use embassy_nrf::{
 use embassy_time::{Delay, Timer};
 use embedded_hal_bus::spi::ExclusiveDevice;
 use epd_waveshare::{epd7in5_v2::Epd7in5, prelude::WaveshareDisplay};
-use heapless::{String, format};
 use panic_probe as _;
 
-use crate::{
-    debug::publish_debug_message, display::display_task, environment::measure_environment,
-    sound::measure_sound_level,
-};
+use crate::{display::display_task, environment::measure_environment, sound::measure_sound_level};
 
 #[embassy_executor::main]
 async fn main(spawner: Spawner) {
